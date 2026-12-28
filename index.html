@@ -227,6 +227,50 @@
   .desc .repo:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
   .desc .repo svg{width:17px;height:17px;flex:0 0 auto}
 
+  /* ---------- collapsible footer (expanded by default) ---------- */
+  footer{
+    flex:0 0 auto;z-index:50;
+    background:var(--bar-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid rgba(201,162,39,.45);
+    box-shadow:0 -6px 24px rgba(0,0,0,.45);
+  }
+  #footer-toggle{
+    appearance:none;border:0;background:transparent;color:var(--ink);
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:10px clamp(14px,3vw,34px);
+    font:inherit;font-size:14px;font-weight:600;letter-spacing:.04em;cursor:pointer;
+  }
+  #footer-toggle:hover{background:rgba(201,162,39,.1)}
+  #footer-toggle:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px}
+  #footer-toggle .toggle-label{
+    font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;
+    font-size:16px;color:var(--gold-bright);
+  }
+  #footer-toggle .toggle-action{display:inline-flex;align-items:center;gap:7px;color:rgba(243,234,216,.85)}
+  #footer-toggle .chevron{width:16px;height:16px;transition:transform .35s}
+  footer.collapsed #footer-toggle .chevron{transform:rotate(180deg)}
+  #footer-body{
+    max-height:42dvh;overflow-y:auto;opacity:1;
+    transition:max-height .45s cubic-bezier(.2,.7,.2,1),opacity .3s;
+    scrollbar-width:thin;scrollbar-color:rgba(232,199,102,.55) transparent;
+  }
+  #footer-body::-webkit-scrollbar{width:6px}
+  #footer-body::-webkit-scrollbar-thumb{background:rgba(232,199,102,.45);border-radius:3px}
+  footer.collapsed #footer-body{max-height:0;overflow:hidden;opacity:0}
+  .footer-cols{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));
+    gap:14px clamp(20px,4vw,56px);
+    padding:2px clamp(14px,3vw,34px) 18px;
+    font-size:14px;line-height:1.55;color:rgba(243,234,216,.92);
+  }
+  .footer-cols h3{
+    font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;
+    font-size:15.5px;color:var(--gold-bright);margin-bottom:6px;letter-spacing:.02em;
+  }
+  .footer-cols .badge-line{display:flex;align-items:center;gap:10px;margin-top:7px}
+  .footer-cols .badge-line:first-of-type{margin-top:0}
+  .footer-cols .note{margin-top:9px;color:rgba(243,234,216,.75)}
+
   @media (max-width:682px){
     :root{--bar-h:54px}
     .tile h2{font-size:clamp(20px,6vw,28px);max-width:none}
@@ -303,6 +347,19 @@
 </header>
 
 <main id="tiles"></main>
+
+<footer id="site-footer">
+  <button id="footer-toggle" type="button" aria-expanded="true" aria-controls="footer-body">
+    <span class="toggle-label" id="footer-toggle-label"></span>
+    <span class="toggle-action">
+      <span id="footer-toggle-action"></span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+    </span>
+  </button>
+  <div id="footer-body">
+    <div class="footer-cols" id="footer-cols"></div>
+  </div>
+</footer>
 
 <script>
 "use strict";
@@ -412,7 +469,18 @@ const I18N = {
     aiTitle: "Projekt tworzony z pomocą AI",
     noAiBadge: "no AI",
     noAiTitle: "Projekt tworzony bez AI",
-    openProject: t => "Otwórz projekt: " + t
+    openProject: t => "Otwórz projekt: " + t,
+    footerLabel: "O tej stronie",
+    footerCollapse: "Zwiń",
+    footerExpand: "Rozwiń",
+    footerAboutTitle: "Co to za strona?",
+    footerAbout: "To strona główna zbierająca projekty Mateusza Ledzianowskiego. Każdy kafel to jeden projekt: najedź na niego (albo dotknij go na ekranie dotykowym), aby zobaczyć opis, a kliknij kafel, aby otworzyć sam projekt. Link do publicznego repozytorium znajdziesz na końcu opisu.",
+    footerBadgesTitle: "Co oznaczają znaczki?",
+    footerBadgeAi: "projekt tworzony z pomocą AI.",
+    footerBadgeNoAi: "projekt tworzony bez AI.",
+    footerBadgesNote: "Znaczek opisuje sposób powstawania projektu, a nie jego tematykę.",
+    footerDisclaimerTitle: "A sama ta strona?",
+    footerDisclaimer: "Disclaimer: ta strona główna — jej kod, układ, tła kafli i opisy — została przygotowana przez AI (Muse) na podstawie wskazówek Mateusza. Znaczki przy projektach opisują projekty, nie tę stronę."
   },
   en: {
     label: "EN",
@@ -425,7 +493,18 @@ const I18N = {
     aiTitle: "Created with AI assistance",
     noAiBadge: "no AI",
     noAiTitle: "Created without AI",
-    openProject: t => "Open project: " + t
+    openProject: t => "Open project: " + t,
+    footerLabel: "About this page",
+    footerCollapse: "Collapse",
+    footerExpand: "Expand",
+    footerAboutTitle: "What is this page?",
+    footerAbout: "This is a home page collecting Mateusz Ledzianowski's projects. Each tile is one project: hover over it (or tap it on a touch screen) to see its description, and click the tile to open the project itself. A link to the public repository is at the end of the description.",
+    footerBadgesTitle: "What do the badges mean?",
+    footerBadgeAi: "the project was created with AI assistance.",
+    footerBadgeNoAi: "the project was created without AI.",
+    footerBadgesNote: "The badge describes how the project was made, not what it is about.",
+    footerDisclaimerTitle: "And this page itself?",
+    footerDisclaimer: "Disclaimer: this home page — its code, layout, tile backgrounds and descriptions — was prepared by AI (Muse) following Mateusz's instructions. The badges on the tiles describe the projects, not this page."
   }
 };
 
@@ -443,6 +522,39 @@ let lang = initialLang();
 const tilesEl = document.getElementById("tiles");
 const switchEl = document.getElementById("lang-switch");
 const titleEl = document.getElementById("page-title");
+const footerEl = document.getElementById("site-footer");
+const footerToggleEl = document.getElementById("footer-toggle");
+let footerOpen = true; // the footer starts expanded on every load
+
+footerToggleEl.addEventListener("click", () => {
+  footerOpen = !footerOpen;
+  footerEl.classList.toggle("collapsed", !footerOpen);
+  footerToggleEl.setAttribute("aria-expanded", String(footerOpen));
+  document.getElementById("footer-toggle-action").textContent =
+    footerOpen ? I18N[lang].footerCollapse : I18N[lang].footerExpand;
+});
+
+function buildFooter() {
+  const t = I18N[lang];
+  document.getElementById("footer-toggle-label").textContent = t.footerLabel;
+  document.getElementById("footer-toggle-action").textContent =
+    footerOpen ? t.footerCollapse : t.footerExpand;
+  document.getElementById("footer-cols").innerHTML = `
+    <section>
+      <h3>${t.footerAboutTitle}</h3>
+      <p>${t.footerAbout}</p>
+    </section>
+    <section>
+      <h3>${t.footerBadgesTitle}</h3>
+      <p class="badge-line">${badgeHTML(true, t)}<span>${t.footerBadgeAi}</span></p>
+      <p class="badge-line">${badgeHTML(false, t)}<span>${t.footerBadgeNoAi}</span></p>
+      <p class="note">${t.footerBadgesNote}</p>
+    </section>
+    <section>
+      <h3>${t.footerDisclaimerTitle}</h3>
+      <p>${t.footerDisclaimer}</p>
+    </section>`;
+}
 
 function buildSwitcher() {
   switchEl.innerHTML = "";
@@ -457,9 +569,9 @@ function buildSwitcher() {
   }
 }
 
-function badgeHTML(p, t) {
+function badgeHTML(ai, t) {
   const sparkle = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sparkle"/></svg>';
-  if (p.ai) {
+  if (ai) {
     return `<span class="badge ai" title="${t.aiTitle}" aria-label="${t.aiTitle}">${sparkle}${t.aiBadge}</span>`;
   }
   const crossed = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sparkle"/><line x1="3" y1="21" x2="21" y2="3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -482,7 +594,7 @@ function buildTiles() {
         <div class="spacer"></div>
         <div class="title-row">
           <h2><a href="${p.url}" aria-label="${t.openProject(title)}">${title}</a></h2>
-          ${badgeHTML(p, t)}
+          ${badgeHTML(p.ai, t)}
         </div>
         <div class="title-rule"></div>
         <p class="hint">${touchLike ? t.hintTouch : t.hint}</p>
@@ -524,6 +636,7 @@ function setLang(code) {
   titleEl.innerHTML = t.heading;
   buildSwitcher();
   buildTiles();
+  buildFooter();
 }
 
 setLang(lang);

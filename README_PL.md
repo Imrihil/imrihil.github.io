@@ -16,6 +16,10 @@ Znaczek przy tytule kafla mówi, czy projekt był tworzony z pomocą AI
 na dwie kolumny, kafle układają się w jedną kolumnę, a gdy jest za niskie,
 panel się przewija zamiast ściskać kafle.
 
+Zwijalna stopka (domyślnie rozwinięta) wyjaśnia, czym jest ta strona, co
+oznaczają znaczki AI / no AI, oraz zawiera disclaimer, że sama strona
+została przygotowana przez AI.
+
 Najechanie na kafel (albo dotknięcie go na ekranie dotykowym) przykleja
 tytuł do góry kafla i pokazuje przewijalny opis zakończony linkiem do
 repozytorium projektu. Kliknięcie kafla otwiera sam projekt. Język

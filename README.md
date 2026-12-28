@@ -16,6 +16,10 @@ size of 340×310 px (`--tile-min-w` / `--tile-min-h` in the stylesheet):
 when the window is too narrow for two columns they stack in one column, and
 when it is too short the panel scrolls instead of squeezing the tiles.
 
+A collapsible footer (expanded by default) explains what the page is, what
+the AI / no AI badges mean, and discloses that this page itself was prepared
+by AI.
+
 Hovering a tile (or tapping it on a touch screen) sticks its title to the top
 of the tile and reveals a scrollable description ending with a link to the
 project's repository. Clicking the tile opens the project itself. The
