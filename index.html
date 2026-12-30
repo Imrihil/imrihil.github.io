@@ -74,12 +74,15 @@
       overflow-x:auto;overflow-y:hidden;
       scroll-snap-type:x mandatory;
       overscroll-behavior-x:contain;
+      /* centre the current tile, so neighbours peek in on both sides */
+      padding-inline:4%;
     }
     main::-webkit-scrollbar{height:8px}
-    .tile{flex:0 0 92%;height:100%;scroll-snap-align:start}
+    .tile{flex:0 0 100%;height:100%;scroll-snap-align:center}
   }
   @media (max-height:500px) and (min-width:683px){
-    .tile{flex-basis:min(560px,78%)}
+    main{padding-inline:calc((100% - 560px)/2)}
+    .tile{flex-basis:560px}
   }
 
   .tile{
@@ -227,7 +230,13 @@
     font-size:clamp(14.5px,1.35vw,17px);line-height:1.55;
     text-shadow:0 1px 5px rgba(0,0,0,.85);
     scrollbar-width:thin;scrollbar-color:rgba(232,199,102,.65) transparent;
-    overscroll-behavior:contain;
+    /* contain only vertically: a sideways swipe starting on the
+       description must chain to the tile panel and move the tiles */
+    overscroll-behavior-y:contain;
+    overscroll-behavior-x:auto;
+    /* vertical swipes scroll the description natively; horizontal ones
+       are handed to JS, which moves the tile panel sideways */
+    touch-action:pan-y;
   }
   .desc::-webkit-scrollbar{width:9px}
   .desc::-webkit-scrollbar-thumb{background:rgba(232,199,102,.75);border-radius:4px}
@@ -683,8 +692,50 @@ function buildTiles() {
         <div class="spacer"></div>
       </div>`;
     tile.addEventListener("click", ev => onTileClick(ev, tile));
+    sidewaysFromDescription(tile.querySelector(".desc"));
     tilesEl.appendChild(tile);
   }
+}
+
+// A sideways swipe (or horizontal wheel) starting on an open description
+// moves the tiles, instead of being swallowed by the description's own
+// vertical scrolling. Vertical gestures stay with the description.
+function sidewaysFromDescription(desc) {
+  desc.addEventListener("wheel", ev => {
+    if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {
+      tilesEl.scrollLeft += ev.deltaX;
+      ev.preventDefault();
+    }
+  }, { passive: false });
+  let startX = 0, startY = 0, startScroll = 0, dragging = false, tracking = false;
+  desc.addEventListener("pointerdown", ev => {
+    if (ev.pointerType === "mouse") return;
+    tracking = true; dragging = false;
+    startX = ev.clientX; startY = ev.clientY; startScroll = tilesEl.scrollLeft;
+  });
+  desc.addEventListener("pointermove", ev => {
+    if (!tracking) return;
+    const dx = ev.clientX - startX, dy = ev.clientY - startY;
+    if (!dragging && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+      dragging = true;
+      desc.setPointerCapture(ev.pointerId);
+      tilesEl.style.scrollSnapType = "none";
+    }
+    if (dragging) tilesEl.scrollLeft = startScroll - dx;
+  });
+  const finish = () => {
+    if (!tracking) return;
+    tracking = false;
+    if (dragging) {
+      tilesEl.style.scrollSnapType = "";
+      // the tap that ends the swipe must not toggle the description
+      desc.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); },
+        { capture: true, once: true });
+    }
+    dragging = false;
+  };
+  desc.addEventListener("pointerup", finish);
+  desc.addEventListener("pointercancel", finish);
 }
 
 function onTileClick(ev, tile) {
