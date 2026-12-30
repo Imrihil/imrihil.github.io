@@ -16,13 +16,16 @@ Znaczek przy tytule kafla mówi, czy projekt był tworzony z pomocą AI
 na dwie kolumny, kafle układają się w jedną kolumnę, a gdy jest za niskie,
 panel się przewija zamiast ściskać kafle.
 
-Zwijalna stopka (domyślnie rozwinięta) wyjaśnia, czym jest ta strona, co
-oznaczają znaczki AI / no AI, oraz zawiera disclaimer, że sama strona
-została przygotowana przez AI.
+Zwijalna stopka wyjaśnia, czym jest ta strona, co oznaczają znaczki
+AI / no AI, oraz zawiera disclaimer, że sama strona została przygotowana
+przez AI. Przy pierwszej wizycie startuje rozwinięta, żeby odwiedzający
+najpierw przeczytał wyjaśnienie znaczków; potem stan zwinięcia/rozwinięcia
+pamięta się w przeglądarce (`localStorage`), więc przy ponownej wizycie
+stopka wygląda tak, jak została zostawiona.
 
 Najechanie na kafel (albo dotknięcie go na ekranie dotykowym) przykleja
-tytuł do góry kafla i pokazuje przewijalny opis zakończony linkiem do
-repozytorium projektu. Kliknięcie kafla otwiera sam projekt. Język
+tytuł do góry kafla i pokazuje przewijalny opis, z przyciskami „Otwórz
+projekt” i linkiem do repozytorium przypiętymi pod opisem. Projekt otwiera tylko przycisk „Otwórz projekt” (w nowej karcie); kliknięcie kafla nigdy go nie otwiera. Gdy kafle nie mieszczą się na ekranie, przewija się je w bok na całą wysokość panelu, a opisy przewija się w dół wewnątrz kafli. Język
 interfejsu przełącza się przyciskami PL/EN w górnym pasku; wybór pamięta
 się w przeglądarce, a przy pierwszym uruchomieniu język dobiera się z
 języka przeglądarki.
