@@ -236,7 +236,7 @@
     overscroll-behavior-x:auto;
     /* vertical swipes scroll the description natively; horizontal ones
        are handed to JS, which moves the tile panel sideways */
-    touch-action:pan-y;
+    touch-action:pan-x pan-y;
   }
   .desc::-webkit-scrollbar{width:9px}
   .desc::-webkit-scrollbar-thumb{background:rgba(232,199,102,.75);border-radius:4px}
@@ -701,65 +701,16 @@ function buildTiles() {
 // moves the tiles, instead of being swallowed by the description's own
 // vertical scrolling. Vertical gestures stay with the description.
 function sidewaysFromDescription(desc) {
+  // Touch: the description scrolls vertically, horizontal swipes chain
+  // natively to the tile panel (touch-action: pan-x pan-y +
+  // overscroll-behavior-x: auto), so momentum and snap feel identical
+  // to swiping outside the description. Only the mouse wheel needs help.
   desc.addEventListener("wheel", ev => {
     if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {
       tilesEl.scrollLeft += ev.deltaX;
       ev.preventDefault();
     }
   }, { passive: false });
-  let startX = 0, startY = 0, startScroll = 0, dragging = false, tracking = false;
-  let samples = [], momentum = 0;
-  desc.addEventListener("pointerdown", ev => {
-    if (ev.pointerType === "mouse") return;
-    cancelAnimationFrame(momentum);
-    tracking = true; dragging = false;
-    startX = ev.clientX; startY = ev.clientY; startScroll = tilesEl.scrollLeft;
-    samples = [{ x: ev.clientX, t: ev.timeStamp }];
-  });
-  desc.addEventListener("pointermove", ev => {
-    if (!tracking) return;
-    const dx = ev.clientX - startX, dy = ev.clientY - startY;
-    if (!dragging && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
-      dragging = true;
-      try { desc.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic pointer */ }
-      tilesEl.style.scrollSnapType = "none";
-    }
-    if (dragging) {
-      tilesEl.scrollLeft = startScroll - dx;
-      samples.push({ x: ev.clientX, t: ev.timeStamp });
-      while (samples.length > 2 && ev.timeStamp - samples[0].t > 100) samples.shift();
-    }
-  });
-  const finish = () => {
-    if (!tracking) return;
-    tracking = false;
-    if (!dragging) return;
-    dragging = false;
-    // the tap that ends the swipe must not toggle the description
-    desc.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); },
-      { capture: true, once: true });
-    // Native scrolling (outside the description) glides on after the finger
-    // lifts; reproduce that momentum here, then hand back to snap.
-    const first = samples[0], last = samples[samples.length - 1];
-    let velocity = last.t > first.t ? -(last.x - first.x) / (last.t - first.t) : 0; // px/ms of scroll
-    velocity = Math.max(-1, Math.min(1, velocity));
-    if (Math.abs(velocity) < 0.05) { tilesEl.style.scrollSnapType = ""; return; }
-    let prev = performance.now();
-    const glide = now => {
-      const dt = Math.min(now - prev, 50); prev = now;
-      tilesEl.scrollLeft += velocity * dt;
-      velocity *= Math.exp(-dt / 160);
-      const max = tilesEl.scrollWidth - tilesEl.clientWidth;
-      if (Math.abs(velocity) > 0.02 && tilesEl.scrollLeft > 0 && tilesEl.scrollLeft < max) {
-        momentum = requestAnimationFrame(glide);
-      } else {
-        tilesEl.style.scrollSnapType = "";
-      }
-    };
-    momentum = requestAnimationFrame(glide);
-  };
-  desc.addEventListener("pointerup", finish);
-  desc.addEventListener("pointercancel", finish);
 }
 
 function onTileClick(ev, tile) {
