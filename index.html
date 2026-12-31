@@ -224,6 +224,15 @@
     flex:1 1 auto;opacity:1;visibility:visible;transform:none;
     transition:flex .45s cubic-bezier(.2,.7,.2,1),opacity .25s .05s,transform .35s .05s;
   }
+  /* clicked away: description stays hidden until the pointer leaves */
+  .tile.dismissed:hover .spacer,.tile.dismissed:focus-within .spacer{flex:1 1 0}
+  .tile.dismissed:hover h2,.tile.dismissed:focus-within h2{font-size:clamp(24px,3.6vw,46px)}
+  .tile.dismissed:hover .title-rule,.tile.dismissed:focus-within .title-rule{width:64px;margin-top:14px}
+  .tile.dismissed:hover .hint,.tile.dismissed:focus-within .hint{opacity:1;max-height:40px;margin-top:10px}
+  .tile.dismissed:hover .subtitle,.tile.dismissed:focus-within .subtitle{opacity:1;max-height:60px;margin-top:12px}
+  .tile.dismissed:hover .desc-wrap,.tile.dismissed:focus-within .desc-wrap{
+    flex:0 1 0;opacity:0;visibility:hidden;transform:translateY(14px);
+  }
   .desc{
     overflow-y:auto;min-height:0;text-align:left;
     padding:16px 10px 10px 2px;scroll-padding-top:16px;
@@ -545,13 +554,15 @@ const I18N = {
     footerCollapse: "Zwiń",
     footerExpand: "Rozwiń",
     footerAboutTitle: "Co to za strona?",
-    footerAbout: "To strona główna zbierająca projekty Mateusza Ledzianowskiego. Każdy kafel to jeden projekt: najedź na niego (albo dotknij go na ekranie dotykowym), aby zobaczyć opis; projekt otworzysz przyciskiem „Otwórz projekt” w nowej karcie, a link do publicznego repozytorium jest obok niego. Na małym ekranie kafle przesuwa się w bok, a opisy przewija w dół.",
+    footerAbout: "Cztery projekty w jednym miejscu. Każdy kafel przedstawia jeden z nich: najedź na niego, aby zobaczyć opis. Przycisk „Otwórz projekt” otwiera projekt w nowej karcie, a obok znajduje się link do kodu źródłowego na GitHubie.",
+    footerAboutTouch: "Cztery projekty w jednym miejscu. Każdy kafel przedstawia jeden z nich: dotknij go, aby zobaczyć opis. Przycisk „Otwórz projekt” otwiera projekt w nowej karcie, a obok znajduje się link do kodu źródłowego na GitHubie.",
+    footerAboutSmall: "Kafle przesuwasz w bok, a dłuższe opisy przewijasz w dół.",
     footerBadgesTitle: "Co oznaczają znaczki?",
-    footerBadgeAi: "projekt tworzony z pomocą AI.",
-    footerBadgeNoAi: "projekt głównie pisany ręcznie, a fragmenty od AI są wyraźnie oznaczone w kodzie.",
-    footerBadgesNote: "Znaczek opisuje sposób powstawania projektu, a nie jego tematykę.",
+    footerBadgeAi: "projekt tworzony z pomocą sztucznej inteligencji.",
+    footerBadgeNoAi: "projekt pisany samodzielnie; ewentualne fragmenty od AI są oznaczone w kodzie.",
+    footerBadgesNote: "Znaczek informuje, w jaki sposób projekt powstał, a nie czego dotyczy.",
     footerDisclaimerTitle: "A sama ta strona?",
-    footerDisclaimer: "Disclaimer: ta strona główna — jej kod, układ, tła kafli i opisy — została przygotowana przez AI (Muse) na podstawie wskazówek Mateusza. Znaczki przy projektach opisują projekty, nie tę stronę."
+    footerDisclaimer: "Tę stronę przygotowała dla mnie AI (Muse) — kod, układ i teksty powstały według moich wskazówek. Znaczki na kaflach opisują projekty, a nie samą stronę."
   },
   en: {
     label: "EN",
@@ -571,13 +582,15 @@ const I18N = {
     footerCollapse: "Collapse",
     footerExpand: "Expand",
     footerAboutTitle: "What is this page?",
-    footerAbout: "This is a home page collecting Mateusz Ledzianowski's projects. Each tile is one project: hover over it (or tap it on a touch screen) to see its description; the \u201cOpen project\u201d button opens the project in a new tab, next to the link to its public repository. On a small screen, swipe the tiles sideways and scroll descriptions down.",
+    footerAbout: "Four projects in one place. Each tile presents one of them: hover over it to see its description. The \u201cOpen project\u201d button opens the project in a new tab, next to a link to the source code on GitHub.",
+    footerAboutTouch: "Four projects in one place. Each tile presents one of them: tap it to see its description. The \u201cOpen project\u201d button opens the project in a new tab, next to a link to the source code on GitHub.",
+    footerAboutSmall: "Swipe the tiles sideways and scroll longer descriptions down.",
     footerBadgesTitle: "What do the badges mean?",
-    footerBadgeAi: "the project was created with AI assistance.",
-    footerBadgeNoAi: "the project is mostly hand-written, and any AI fragments are clearly marked in the code.",
-    footerBadgesNote: "The badge describes how the project was made, not what it is about.",
+    footerBadgeAi: "the project was created with the help of artificial intelligence.",
+    footerBadgeNoAi: "the project was written by hand; any AI fragments are marked in the code.",
+    footerBadgesNote: "The badge says how a project was made, not what it is about.",
     footerDisclaimerTitle: "And this page itself?",
-    footerDisclaimer: "Disclaimer: this home page — its code, layout, tile backgrounds and descriptions — was prepared by AI (Muse) following Mateusz's instructions. The badges on the tiles describe the projects, not this page."
+    footerDisclaimer: "AI (Muse) prepared this page for me \u2014 the code, layout and texts were made following my instructions. The badges on the tiles describe the projects, not the page itself."
   }
 };
 
@@ -622,7 +635,7 @@ function buildFooter() {
   document.getElementById("footer-cols").innerHTML = `
     <section>
       <h3>${t.footerAboutTitle}</h3>
-      <p>${t.footerAbout}</p>
+      <p>${(touchLike ? t.footerAboutTouch : t.footerAbout) + (sidewaysTiles ? " " + t.footerAboutSmall : "")}</p>
     </section>
     <section>
       <h3>${t.footerBadgesTitle}</h3>
@@ -692,6 +705,7 @@ function buildTiles() {
         <div class="spacer"></div>
       </div>`;
     tile.addEventListener("click", ev => onTileClick(ev, tile));
+    tile.addEventListener("mouseleave", () => tile.classList.remove("dismissed"));
     sidewaysFromDescription(tile.querySelector(".desc"));
     tilesEl.appendChild(tile);
   }
@@ -715,14 +729,20 @@ function sidewaysFromDescription(desc) {
 
 function onTileClick(ev, tile) {
   // Clicking a tile never opens the project — only the "Open project"
-  // button does. On touch screens a tap toggles the description.
-  if (!touchLike || ev.target.closest("a")) return;
+  // button does. A tap/click on the tile (text included) toggles the
+  // description: on touch via .open, with a mouse by dismissing the
+  // hover description until the pointer leaves the tile.
+  if (ev.target.closest("a")) return;
   const desc = tile.querySelector(".desc");
-  if (ev.target === desc && ev.offsetX > desc.clientWidth) return; // scrollbar tap
+  if (ev.target === desc && ev.offsetX > desc.clientWidth) return; // scrollbar click
   if (window.getSelection && String(window.getSelection())) return; // selecting text
-  const wasOpen = tile.classList.contains("open");
-  document.querySelectorAll(".tile.open").forEach(el => el.classList.remove("open"));
-  if (!wasOpen) tile.classList.add("open");
+  if (touchLike) {
+    const wasOpen = tile.classList.contains("open");
+    document.querySelectorAll(".tile.open").forEach(el => el.classList.remove("open"));
+    if (!wasOpen) tile.classList.add("open");
+  } else {
+    tile.classList.toggle("dismissed");
+  }
 }
 
 function setLang(code) {
