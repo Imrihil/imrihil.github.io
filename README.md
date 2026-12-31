@@ -9,6 +9,7 @@ presenting my projects as a full-screen panel of tiles:
 - [Kingdom Legacy](https://imrihil.github.io/KingdomLegacy/) — no AI
 - [The Witcher: Old World Fight](https://imrihil.github.io/TWOW/) — AI
 - [Keyword Fighting](https://imrihil.github.io/KeywordFighting/) — no AI
+- [Clash of Cultures](https://imrihil.github.io/ClashOfCultures/) — AI
 
 The badge next to each tile's title says whether the project was created
 with AI assistance (**AI**), or is mostly hand-written with any AI fragments clearly marked in the code (**no AI**). Each tile also has a permanent one-line subtitle saying what the project does. Tiles have a minimum
@@ -41,7 +42,7 @@ Pages under *Settings → Pages → Deploy from a branch* (default branch,
 
 - **Projects** live in the `PROJECTS` list at the top of the script in
   `index.html`. Append an entry to add a tile: theme class, SVG motif,
-  `ai: true/false`, project URL, repository URL, title and description per
+  `ai: true/false`, project URL (`null` while there is no published version — the tile then shows only the repository button), repository URL, title and description per
   language.
 - **Languages** live in the `I18N` object. Add a pack with the same keys
   plus translations in `PROJECTS` — the PL/EN switcher builds itself from

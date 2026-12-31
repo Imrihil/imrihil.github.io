@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projekty Mateusza Ledzianowskiego</title>
-<meta name="description" content="Projekty Mateusza Ledzianowskiego: Game of Thrones Leagues, Kingdom Legacy, The Witcher: Old World Fight i Keyword Fighting.">
+<meta name="description" content="Projekty Mateusza Ledzianowskiego: Game of Thrones Leagues, Kingdom Legacy, The Witcher: Old World Fight, Keyword Fighting i Clash of Cultures.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 56 10v22c0 15-10 24-24 29C18 56 8 47 8 32V10Z' fill='%2314171d' stroke='%23c9a227' stroke-width='3'/%3E%3Cpath d='M18 44V22l14 13 14-13v22' fill='none' stroke='%23e8c766' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -61,6 +61,11 @@
     grid-template-rows:repeat(2,minmax(var(--tile-min-h),1fr));
     gap:3px;background:#05070a;
     overflow-y:auto;overflow-x:hidden;
+  }
+  main[data-count="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+  main[data-count="5"] .tile{grid-column:span 2}
+  main[data-count="5"] .tile:nth-child(4),main[data-count="5"] .tile:nth-child(5){grid-column:span 3}
+  main{
     scrollbar-width:thin;scrollbar-color:rgba(232,199,102,.55) transparent;
   }
   main::-webkit-scrollbar{width:8px}
@@ -149,6 +154,16 @@
   }
   .theme-keyword .motif{width:min(66%,460px);left:50%;top:50%;translate:-50% -54%;color:#7fe3e0;opacity:.32}
   .theme-keyword{--tile-accent:#7fe3e0}
+
+  .theme-clash .bg{
+    background:
+      radial-gradient(ellipse 75% 55% at 50% -8%,rgba(255,176,92,.5),transparent 58%),
+      radial-gradient(ellipse 90% 65% at 50% 112%,rgba(122,52,28,.65),transparent 62%),
+      repeating-linear-gradient(0deg,rgba(255,230,190,.045) 0 2px,transparent 2px 30px),
+      linear-gradient(158deg,#4a3220 0%,#33231a 50%,#1c130e 100%);
+  }
+  .theme-clash .motif{width:min(64%,440px);left:50%;top:50%;translate:-50% -54%;color:#f2b879;opacity:.36}
+  .theme-clash{--tile-accent:#eda45c}
 
   /* ----- AI / no AI badge: in the same row as the tile title, so it
          moves with the title and takes no room from the description ----- */
@@ -405,6 +420,15 @@
         <text x="200" y="270">vs</text>
       </g>
     </g>
+    <g id="motif-clash" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- sun -->
+      <circle cx="200" cy="78" r="34" fill="currentColor" fill-opacity=".25"/>
+      <path d="M200 22 v-14 M200 134 v14 M144 78 h-14 M256 78 h14 M160 38 l-10 -10 M240 38 l10 -10 M160 118 l-10 10 M240 118 l10 10"/>
+      <!-- stepped pyramid -->
+      <path d="M70 306 L130 306 L130 262 L165 262 L165 218 L235 218 L235 262 L270 262 L270 306 L330 306 Z" fill="currentColor" fill-opacity=".18"/>
+      <path d="M186 218 v-26 h28 v26 M200 306 v-34"/>
+      <path d="M46 306 H354" stroke-width="8"/>
+    </g>
     <g id="icon-sparkle" fill="currentColor">
       <path d="M12 2 l2.2 6.8 L21 11 l-6.8 2.2 L12 20 l-2.2-6.8 L3 11 l6.8-2.2 Z"/>
       <path d="M19 15 l1 3 3 1 -3 1 -1 3 -1-3 -3-1 3-1 Z"/>
@@ -453,7 +477,7 @@ const PROJECTS = [
     url: "https://tmleague.github.io/",
     repo: "https://github.com/TMLeague/TMLeague.github.io",
     title: { pl: "Game of Thrones Leagues", en: "Game of Thrones Leagues" },
-    subtitle: { pl: "Rankingi i sezony lig Gry o Tron na Thronemasterze", en: "Rankings and seasons of Game of Thrones leagues on Thronemaster" },
+    subtitle: { pl: "Rankingi lig Gry o Tron na Thronemaster.net", en: "Game of Thrones league rankings on Thronemaster.net" },
     desc: {
       pl: [
         "Tablica wyników lig Thronemastera — internetowej wersji gry planszowej Gra o Tron. Zbiera w jednym miejscu wiele lig rozgrywanych na thronemaster.net, a wyniki niedokończonych dywizji aktualizują się automatycznie kilka razy dziennie.",
@@ -499,11 +523,11 @@ const PROJECTS = [
     desc: {
       pl: [
         "Aplikacja zastępująca fizyczną talię walki potwora w grze Wiedźmin: Stary Świat. Każdy gracz otwiera ją na własnym telefonie i dostaje pełną, niezależną talię, więc walki mogą toczyć się równolegle, bez czekania na jedną talię przy stole.",
-        "Obsługuje dodatek Monster Trail, języki polski i angielski oraz tryb pełnoekranowy. Ma cofanie ruchów, zapisuje stan walki w przeglądarce i nie pozwala ekranowi zgasnąć w trakcie starcia. Całość to jeden plik HTML, bez kroku budowania."
+        "Obsługuje dodatek Monster Trail, języki polski i angielski oraz tryb pełnoekranowy. Ma cofanie ruchów, zapisuje stan walki w przeglądarce i nie pozwala ekranowi zgasnąć w trakcie starcia. Do tego tryb równoległy z instrukcją faz i ściągą do wydruku, który pozwala rozegrać partię na dowolną liczbę graczy w 90–120 minut. Czysty HTML, CSS i JS, bez kroku budowania."
       ],
       en: [
         "An app that replaces the physical monster fight deck in The Witcher: Old World. Each player opens it on their own phone and gets a full, independent deck, so fights can run in parallel instead of waiting for the one deck at the table.",
-        "It supports the Monster Trail expansion, Polish and English, and a full-screen mode. It has undo, saves the fight state in the browser and keeps the screen awake during a fight. The whole thing is a single HTML file with no build step."
+        "It supports the Monster Trail expansion, Polish and English, and a full-screen mode. It has undo, saves the fight state in the browser and keeps the screen awake during a fight. It also includes a parallel mode, with phase instructions and a printable cheat sheet, that fits a game for any number of players into 90–120 minutes. Plain HTML, CSS and JS, with no build step."
       ]
     }
   },
@@ -520,11 +544,32 @@ const PROJECTS = [
     desc: {
       pl: [
         "Prosty system walki oparty na słowach kluczowych — eksperyment z tym, jak zwięzłe hasła mogą opisywać i rozstrzygać starcia, zamiast rozbudowanych statystyk i tabel.",
-        "Projekt jest rozwijany jako aplikacja webowa opublikowana na GitHub Pages. Kod i bieżący stan prac znajdziesz w repozytorium, a kliknięcie kafla otwiera opublikowaną wersję."
+        "Aplikacja webowa opublikowana na GitHub Pages, z widokami pojedynku wręcz, kart i ekwipunku. Kod i bieżący stan prac znajdziesz w repozytorium."
       ],
       en: [
         "A simple keyword-based fighting system — an experiment in how concise keywords can describe and resolve clashes instead of extensive stats and tables.",
-        "The project is developed as a web app published on GitHub Pages. The code and the current state of work are in the repository, and clicking the tile opens the published version."
+        "A web app published on GitHub Pages, with views for melee duels, cards and equipment. The code and the current state of work are in the repository."
+      ]
+    }
+  },
+  {
+    id: "clash-of-cultures",
+    theme: "theme-clash",
+    motif: "motif-clash",
+    viewBox: "0 0 400 340",
+    ai: true,
+    url: "https://imrihil.github.io/ClashOfCultures/",
+    repo: "https://github.com/Imrihil/ClashOfCultures",
+    title: { pl: "Clash of Cultures", en: "Clash of Cultures" },
+    subtitle: { pl: "Gra cywilizacyjna w wersji cyfrowej, z botami i scenariuszami", en: "The civilisation board game in digital form, with bots and scenarios" },
+    desc: {
+      pl: [
+        "Cyfrowa implementacja gry planszowej Clash of Cultures — budowanie cywilizacji od pierwszych osad po imperium: miasta, technologie, wojsko i cuda na mapie odkrywanej w trakcie gry.",
+        "Poza zasadami gry podstawowej są tu układy planszy dla 5–8 graczy, scenariusze historyczne (między innymi basen Morza Śródziemnego, Mezopotamia, Azja i Ameryka). Gra się w przeglądarce: w trybie hotseat przy jednym komputerze, solo przeciwko IBO albo z botami."
+      ],
+      en: [
+        "A digital implementation of the Clash of Cultures board game — building a civilisation from its first settlements to an empire: cities, technologies, armies and wonders on a map explored during the game.",
+        "Beyond the base game rules there are board layouts for 5–8 players, historical scenarios (including the Mediterranean basin, Mesopotamia, Asia and the Americas). It plays in the browser: hotseat at one computer, solo against the IBO opponent, or with bots."
       ]
     }
   }
@@ -554,8 +599,8 @@ const I18N = {
     footerCollapse: "Zwiń",
     footerExpand: "Rozwiń",
     footerAboutTitle: "Co to za strona?",
-    footerAbout: "Cztery projekty w jednym miejscu. Każdy kafel przedstawia jeden z nich: najedź na niego, aby zobaczyć opis. Przycisk „Otwórz projekt” otwiera projekt w nowej karcie, a obok znajduje się link do kodu źródłowego na GitHubie.",
-    footerAboutTouch: "Cztery projekty w jednym miejscu. Każdy kafel przedstawia jeden z nich: dotknij go, aby zobaczyć opis. Przycisk „Otwórz projekt” otwiera projekt w nowej karcie, a obok znajduje się link do kodu źródłowego na GitHubie.",
+    footerAbout: "Pięć projektów w jednym miejscu. Każdy kafel przedstawia jeden z nich: najedź na niego, aby zobaczyć opis. Przycisk „Otwórz projekt” otwiera projekt w nowej karcie, a obok znajduje się link do kodu źródłowego na GitHubie.",
+    footerAboutTouch: "Pięć projektów w jednym miejscu. Każdy kafel przedstawia jeden z nich: dotknij go, aby zobaczyć opis. Przycisk „Otwórz projekt” otwiera projekt w nowej karcie, a obok znajduje się link do kodu źródłowego na GitHubie.",
     footerAboutSmall: "Kafle przesuwasz w bok, a dłuższe opisy przewijasz w dół.",
     footerBadgesTitle: "Co oznaczają znaczki?",
     footerBadgeAi: "projekt tworzony z pomocą sztucznej inteligencji.",
@@ -582,8 +627,8 @@ const I18N = {
     footerCollapse: "Collapse",
     footerExpand: "Expand",
     footerAboutTitle: "What is this page?",
-    footerAbout: "Four projects in one place. Each tile presents one of them: hover over it to see its description. The \u201cOpen project\u201d button opens the project in a new tab, next to a link to the source code on GitHub.",
-    footerAboutTouch: "Four projects in one place. Each tile presents one of them: tap it to see its description. The \u201cOpen project\u201d button opens the project in a new tab, next to a link to the source code on GitHub.",
+    footerAbout: "Five projects in one place. Each tile presents one of them: hover over it to see its description. The \u201cOpen project\u201d button opens the project in a new tab, next to a link to the source code on GitHub.",
+    footerAboutTouch: "Five projects in one place. Each tile presents one of them: tap it to see its description. The \u201cOpen project\u201d button opens the project in a new tab, next to a link to the source code on GitHub.",
     footerAboutSmall: "Swipe the tiles sideways and scroll longer descriptions down.",
     footerBadgesTitle: "What do the badges mean?",
     footerBadgeAi: "the project was created with the help of artificial intelligence.",
@@ -673,6 +718,7 @@ function badgeHTML(ai, t) {
 
 function buildTiles() {
   const t = I18N[lang];
+  tilesEl.dataset.count = PROJECTS.length;
   tilesEl.innerHTML = "";
   for (const p of PROJECTS) {
     const title = p.title[lang] || p.title.en;
@@ -696,7 +742,7 @@ function buildTiles() {
             ${paragraphs}
           </div>
           <div class="tile-actions">
-            <a class="open-project" href="${p.url}" target="_blank" rel="noopener">${t.openProjectBtn}</a>
+            ${p.url ? `<a class="open-project" href="${p.url}" target="_blank" rel="noopener">${t.openProjectBtn}</a>` : ""}
             <a class="repo" href="${p.repo}" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-github"/></svg>${t.repoLink}
             </a>
