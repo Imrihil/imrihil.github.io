@@ -607,7 +607,9 @@ const I18N = {
     footerBadgeNoAi: "projekt pisany samodzielnie; ewentualne fragmenty od AI są oznaczone w kodzie.",
     footerBadgesNote: "Znaczek informuje, w jaki sposób projekt powstał, a nie czego dotyczy.",
     footerDisclaimerTitle: "A sama ta strona?",
-    footerDisclaimer: "Tę stronę przygotowała dla mnie AI (Muse) — kod, układ i teksty powstały według moich wskazówek. Znaczki na kaflach opisują projekty, a nie samą stronę."
+    footerDisclaimer: "Tę stronę przygotowała dla mnie AI (Muse) — kod, układ i teksty powstały według moich wskazówek. Znaczki na kaflach opisują projekty, a nie samą stronę.",
+    footerRightsTitle: "A prawa do gier?",
+    footerRights: "Projekty oparte na grach planszowych to nieoficjalne, niekomercyjne projekty fanowskie, tworzone dla przyjemności i jako portfolio. Nie są powiązane z wydawcami gier ani przez nich wspierane; nazwy gier i znaki towarowe należą do ich właścicieli. Jeśli gra Ci się podoba, kup oryginalny egzemplarz."
   },
   en: {
     label: "EN",
@@ -635,7 +637,9 @@ const I18N = {
     footerBadgeNoAi: "the project was written by hand; any AI fragments are marked in the code.",
     footerBadgesNote: "The badge says how a project was made, not what it is about.",
     footerDisclaimerTitle: "And this page itself?",
-    footerDisclaimer: "AI (Muse) prepared this page for me \u2014 the code, layout and texts were made following my instructions. The badges on the tiles describe the projects, not the page itself."
+    footerDisclaimer: "AI (Muse) prepared this page for me \u2014 the code, layout and texts were made following my instructions. The badges on the tiles describe the projects, not the page itself.",
+    footerRightsTitle: "And the rights to the games?",
+    footerRights: "The projects based on board games are unofficial, non-commercial fan projects, made for fun and as a portfolio. They are not affiliated with or endorsed by the games\u2019 publishers; game names and trademarks belong to their owners. If you like a game, buy the original."
   }
 };
 
@@ -691,6 +695,10 @@ function buildFooter() {
     <section>
       <h3>${t.footerDisclaimerTitle}</h3>
       <p>${t.footerDisclaimer}</p>
+    </section>
+    <section>
+      <h3>${t.footerRightsTitle}</h3>
+      <p>${t.footerRights}</p>
     </section>`;
 }
 
