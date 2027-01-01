@@ -9,7 +9,7 @@ presenting my projects as a full-screen panel of tiles:
 - [Kingdom Legacy](https://imrihil.github.io/KingdomLegacy/) — no AI
 - [The Witcher: Old World Fight](https://imrihil.github.io/TWOW/) — AI
 - [Keyword Fighting](https://imrihil.github.io/KeywordFighting/) — no AI
-- [Clash of Cultures](https://imrihil.github.io/ClashOfCultures/) — AI
+- [Clash of Cultures](https://imrihil.github.io/CoC/) — AI
 
 The badge next to each tile's title says whether the project was created
 with AI assistance (**AI**), or is mostly hand-written with any AI fragments clearly marked in the code (**no AI**). Each tile also has a permanent one-line subtitle saying what the project does. Tiles have a minimum

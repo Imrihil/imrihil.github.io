@@ -9,7 +9,7 @@ budowania) prezentująca moje projekty jako pełnoekranowy panel kafli:
 - [Kingdom Legacy](https://imrihil.github.io/KingdomLegacy/) — no AI
 - [The Witcher: Old World Fight](https://imrihil.github.io/TWOW/) — AI
 - [Keyword Fighting](https://imrihil.github.io/KeywordFighting/) — no AI
-- [Clash of Cultures](https://imrihil.github.io/ClashOfCultures/) — AI
+- [Clash of Cultures](https://imrihil.github.io/CoC/) — AI
 
 Znaczek przy tytule kafla mówi, czy projekt był tworzony z pomocą AI
 (**AI**), czy bez niej (**no AI**). Kafle mają minimalny rozmiar 340×310 px
